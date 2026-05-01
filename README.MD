@@ -1,204 +1,193 @@
-````markdown
 # 🔐 CryptoSleuth
 
-**High‑performance CLI Cryptography Analysis & Decoding Station**  
-_Built for CTF players, malware analysts, and anyone who needs to crack, decode, or identify mysterious strings in seconds._
+**High-Performance CLI for Cryptography Analysis & Decoding**  
+_Built for CTF players, malware analysts, and anyone who needs to crack, decode, or identify mysterious strings—fast._
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Code Style](https://img.shields.io/badge/code%20style-PEP%208-brightgreen)
-![Rich](https://img.shields.io/badge/UI-Rich-purple)
+![UI](https://img.shields.io/badge/UI-Rich-purple)
 
 ---
 
 ## 📖 Vision
 
-CryptoSleuth eliminates the guesswork when you encounter encoded data or password hashes. It combines **entropy‑based auto‑detection**, **multi‑format decoding**, and **high‑speed dictionary attacks** inside a beautiful, Rich‑powered terminal interface. Whether you're solving a CTF challenge or analyzing malware, CryptoSleuth gives you the answer – fast.
+CryptoSleuth removes the guesswork from encoded data and password hashes.  
+It combines:
+
+- **Entropy-based auto-detection**
+- **Multi-format decoding**
+- **High-speed dictionary attacks**
+
+All inside a clean, Rich-powered terminal interface.
+
+Whether you're solving a CTF challenge or analyzing malware—**you get answers fast.**
 
 ---
 
 ## 🚀 Features
 
-- 🧠 **Automatic Type Detection**  
-  Analyse any string and instantly see whether it’s Base64, Hex, Binary, ROT13, URL‑encoded, or a hash (MD5, SHA1, SHA256). Confidence levels (High/Medium/Low) are displayed in a coloured table.
+### 🧠 Automatic Type Detection
+- Detects Base64, Hex, Binary, ROT13, URL encoding, and hashes (MD5, SHA1, SHA256)
+- Confidence levels: **High / Medium / Low**
+- Clean, colorized output table
 
-- 🔓 **Multi‑Format Decoder**  
-  Convert Base64 → plaintext, Hex → bytes, Binary → ASCII, URL‑encoded → readable, ROT13 → original text with a single flag.
+### 🔓 Multi-Format Decoder
+- Base64 → plaintext  
+- Hex → bytes  
+- Binary → ASCII  
+- URL → readable text  
+- ROT13 → original string  
 
-- ⚡ **Dictionary Hash Cracker**  
-  Crack MD5, SHA1, SHA256 (and more) hashes using a wordlist. Live progress bar shows attempts per second (H/s).
+### ⚡ Dictionary Hash Cracker
+- Supports MD5, SHA1, SHA256 (extensible)
+- Wordlist-based attacks
+- Live speed metrics (**H/s**) and progress bar
 
-- 🎨 **Rich Terminal UI**  
-  Professional ASCII banner, green success panels, red error panels, and smooth progress indicators thanks to the `rich` library.
+### 🎨 Rich Terminal UI
+- Clean ASCII banner
+- Styled success/error panels
+- Smooth progress indicators via `rich`
 
-- 🧵 **Memory Efficient**  
-  Wordlists are read line‑by‑line via generators, keeping RAM usage minimal even with multi‑gigabyte files.
+### 🧵 Memory Efficient
+- Streams wordlists line-by-line
+- Handles multi-GB files without RAM issues
 
-- 🛡️ **Graceful Interrupt Handling**  
-  `Ctrl+C` cleanly terminates any operation.
+### 🛡️ Graceful Interrupt Handling
+- `Ctrl+C` safely stops execution
 
 ---
 
 ## 🛠️ Installation
 
 ```bash
-# Clone the repository
-git clone [https://github.com/defacesh/CryptoSleuth.git](https://github.com/defacesh/CryptoSleuth.git)
+git clone https://github.com/defacesh/CryptoSleuth.git
 cd CryptoSleuth
-
-# Install dependencies
 pip install -r requirements.txt
 ```
-````
 
-_Requires Python 3.10 or later._
+_Requires Python 3.10+_
 
 ---
 
 ## 📚 Usage
 
-### Basic Syntax
+### Basic Command
 
 ```bash
 python cryptosleuth.py (-i INPUT | -f FILE) [--auto] [--crack WORDLIST] [--hash-type TYPE]
 ```
 
-| Flag               | Description                                                      |
-| ------------------ | ---------------------------------------------------------------- |
-| `-i`, `--input`    | Text to analyse / decode / crack                                 |
-| `-f`, `--file`     | Read input from a file                                           |
-| `--auto`           | Detect type → automatically decode                               |
-| `--crack WORDLIST` | Enable dictionary attack using _WORDLIST_                        |
-| `--hash-type TYPE` | Hash algorithm (e.g. `md5`, `sha256`). Auto‑detected if omitted. |
+### Options
+
+| Flag               | Description                              |
+|------------------|------------------------------------------|
+| `-i`, `--input`   | Input string                             |
+| `-f`, `--file`    | Read input from file                     |
+| `--auto`          | Detect type and decode automatically     |
+| `--crack`         | Enable dictionary attack                 |
+| `--hash-type`     | Specify hash type (optional)             |
 
 ---
 
 ## 💡 Examples
 
-### 1. Analyse an unknown string
+### Analyse an unknown string
 
 ```bash
 python cryptosleuth.py -i "SGVsbG8gd29ybGQ="
 ```
 
-**Output**
-
-```text
-  ______ _       _                 _____ _             _   _
- |  ____(_)     | |               / ____| |           | | | |
-...
-                     Analysis Results
-┏━━━━━━━━━━┳━━━━━━━━━━━━┓
-┃ Type     ┃ Confidence ┃
-┡━━━━━━━━━━╇━━━━━━━━━━━━┩
-│ Base64   │ High       │
-└──────────┴────────────┘
-```
-
-### 2. Auto‑detect and decode
+### Auto-detect and decode
 
 ```bash
 python cryptosleuth.py -i "SGVsbG8gd29ybGQ=" --auto
 ```
 
-**Output** _(table as above, followed by)_
-
-```text
-╭─────────────────────────────────╮
-│ Decoded with Base64:            │
-│ Hello world                     │
-╰─────────────────────────────────╯
+**Output:**
+```
+Decoded with Base64:
+Hello world
 ```
 
-### 3. Crack an MD5 hash
+---
+
+### Crack an MD5 hash
 
 ```bash
 python cryptosleuth.py -i "5d41402abc4b2a76b9719d911017c592" \
   --crack rockyou.txt --hash-type md5
 ```
 
-**Progress bar**
-
-```text
-⠋ Trying... 125000 words, 34012 H/s ━━━━━━━━━━━━ 125000 words
+**Result:**
+```
+Password found: hello
 ```
 
-**Result**
+---
 
-```text
-╭──────────────────────────────────────╮
-│ Password found: hello                │
-╰──────────────────────────────────────╯
-```
-
-### 4. Auto‑detect hash type and crack
+### Auto-detect hash and crack
 
 ```bash
 python cryptosleuth.py -i "5d41402abc4b2a76b9719d911017c592" --crack rockyou.txt
 ```
 
-_(The tool automatically identifies the string as an MD5 hash.)_
+---
 
-### 5. Read from a file
+### Read from file
 
 ```bash
 echo "U29tZSBzZWNyZXQ=" > encoded.txt
 python cryptosleuth.py -f encoded.txt --auto
 ```
 
-**Decoded:** `Some secret`
+**Output:** `Some secret`
 
 ---
 
-## 🧪 Supported Encodings & Hashes
+## 🧪 Supported Types
 
 | Category     | Types                           |
-| ------------ | ------------------------------- |
-| Encodings    | Base64, Hex, Binary, URL, ROT13 |
-| Hash Formats | MD5, SHA1, SHA256               |
+|-------------|--------------------------------|
+| Encodings   | Base64, Hex, Binary, URL, ROT13 |
+| Hashes      | MD5, SHA1, SHA256               |
 
 ---
 
 ## 🏗️ Architecture
 
-```text
+```
 CryptoSleuth
 ├── AnalyzerEngine   → entropy + regex detection
-├── DecoderEngine    → decodes based on type
-├── HashCracker      → dictionary attack with progress
-└── CLI (argparse + rich)
+├── DecoderEngine    → decoding logic
+├── HashCracker      → dictionary attacks
+└── CLI              → argparse + rich
 ```
 
-All classes are fully type‑hinted and documented with Google‑style docstrings.
+- Fully type-hinted  
+- Google-style docstrings  
 
 ---
 
 ## 📦 Dependencies
 
-- [`rich`](https://github.com/Textualize/rich) – beautiful terminal rendering
+- [`rich`](https://github.com/Textualize/rich)
 
 ---
 
 ## 🤝 Contributing
 
-Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a pull request
+1. Fork the repo  
+2. Create a branch (`feature/your-feature`)  
+3. Commit changes  
+4. Push and open a PR  
 
 ---
 
 ## 📄 License
 
-MIT © 2026 [defacesh]
+MIT © 2026 defacesh
 
 ---
 
-_Happy hunting!_ 🕵️
-
-```
-
-```
+**Happy hunting** 🕵️
